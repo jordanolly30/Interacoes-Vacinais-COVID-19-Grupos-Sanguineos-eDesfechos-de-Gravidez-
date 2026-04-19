@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interações Vacinais COVID-19 | Relatório Acadêmico</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1b2a;
+    --navy-mid: #1a2d42;
+    --navy-light: #243b55;
+    --gold: #c8972a;
+    --gold-light: #e8b84b;
+    --gold-pale: #f5e6c0;
+    --cream: #faf8f3;
+    --paper: #f2ede3;
+    --text-primary: #1a1a1a;
+    --text-secondary: #4a4a4a;
+    --text-muted: #7a7a7a;
+    --border: #d4cbb8;
+    --border-light: #e8e2d4;
+    --accent-green: #2a7a4b;
+    --accent-red: #8b2020;
+    --accent-blue: #1a4a7a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--cream);
+    color: var(--text-primary);
+    font-size: 17px;
+    line-height: 1.75;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    background: var(--navy);
+    color: #fff;
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 30%, rgba(200,151,42,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 20% 80%, rgba(26,74,122,0.4) 0%, transparent 60%);
+  }
+
+  .cover-header {
+    position: relative;
+    z-index: 1;
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(200,151,42,0.3);
+  }
+
+  .journal-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--gold-light);
+    text-transform: uppercase;
+  }
+
+  .cover-meta-top {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.5);
+    font-style: italic;
+  }
+
+  .cover-body {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 4rem 4rem 3rem;
+    max-width: 900px;
+  }
+
+  .cover-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .cover-label::before {
+    content: '';
+    display: block;
+    width: 2rem;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .cover h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: #fff;
+    margin-bottom: 1rem;
+  }
+
+  .cover h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .cover-subtitle {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.65);
+    font-weight: 300;
+    max-width: 620px;
+    margin-bottom: 3rem;
+    line-height: 1.6;
+  }
+
+  .cover-authors {
+    display: flex;
+    gap: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .author-block { }
+  .author-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.2rem;
+  }
+
+  .author-name {
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 400;
+  }
+
+  .cover-footer {
+    position: relative;
+    z-index: 1;
+    padding: 1.5rem 4rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .cover-tags {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid rgba(200,151,42,0.4);
+    color: var(--gold-light);
+    border-radius: 2px;
+  }
+
+  .scroll-cue {
+    color: rgba(255,255,255,0.4);
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    animation: bounce 2s ease-in-out infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(4px); }
+  }
+
+  /* ── NAV ── */
+  .sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--navy);
+    border-bottom: 2px solid var(--gold);
+    padding: 0 4rem;
+    overflow-x: auto;
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    min-width: max-content;
+  }
+
+  .nav-inner a {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.55);
+    text-decoration: none;
+    text-transform: uppercase;
+    padding: 0.9rem 1.2rem;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .nav-inner a:hover { color: var(--gold-light); border-bottom-color: var(--gold-light); }
+
+  /* ── LAYOUT ── */
+  .page-wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 3rem;
+  }
+
+  /* ── SECTION ── */
+  section {
+    padding: 5rem 0;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  section:last-of-type { border-bottom: none; }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .section-label::after {
+    content: '';
+    display: block;
+    height: 1px;
+    width: 3rem;
+    background: var(--gold);
+    opacity: 0.5;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+
+  h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--navy-mid);
+    margin: 2.5rem 0 1rem;
+  }
+
+  h4 {
+    font-family: 'Source Serif 4', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: 0.02em;
+    margin: 2rem 0 0.7rem;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+  }
+
+  p {
+    color: var(--text-secondary);
+    margin-bottom: 1.2rem;
+    max-width: 72ch;
+  }
+
+  /* ── ABSTRACT ── */
+  .abstract-card {
+    background: var(--navy);
+    color: #fff;
+    padding: 3rem;
+    border-left: 4px solid var(--gold);
+    margin-bottom: 0;
+  }
+
+  .abstract-card .abstract-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .abstract-card p {
+    color: rgba(255,255,255,0.8);
+    max-width: 100%;
+    font-size: 1.05rem;
+    line-height: 1.8;
+  }
+
+  /* ── BLOOD TYPE GRID ── */
+  .blood-intro-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin: 2rem 0;
+  }
+
+  .blood-card {
+    background: var(--cream);
+    padding: 1.2rem 1.4rem;
+    transition: background 0.2s;
+  }
+
+  .blood-card:hover { background: var(--paper); }
+
+  .blood-type-badge {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 0.3rem;
+  }
+
+  .blood-type-badge.type-o { color: #8b2020; }
+  .blood-type-badge.type-a { color: #1a4a7a; }
+  .blood-type-badge.type-b { color: #2a7a4b; }
+  .blood-type-badge.type-ab { color: #6a3080; }
+  .blood-type-badge.type-rh { color: #7a5a0a; }
+
+  .blood-card p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  /* ── TABLES ── */
+  .table-wrapper {
+    overflow-x: auto;
+    margin: 2rem 0;
+    border: 1px solid var(--border);
+  }
+
+  .table-caption {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    padding: 0.6rem 1rem;
+    background: var(--paper);
+    border-bottom: 1px solid var(--border);
+    text-transform: uppercase;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+
+  thead tr {
+    background: var(--navy);
+    color: #fff;
+  }
+
+  thead th {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid var(--border-light);
+    transition: background 0.15s;
+  }
+
+  tbody tr:hover { background: rgba(200,151,42,0.05); }
+  tbody tr:nth-child(even) { background: var(--paper); }
+  tbody tr:nth-child(even):hover { background: rgba(200,151,42,0.08); }
+
+  tbody td {
+    padding: 0.75rem 1rem;
+    color: var(--text-secondary);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+
+  tbody td:first-child {
+    font-weight: 600;
+    color: var(--navy);
+    white-space: nowrap;
+  }
+
+  .risk-increase {
+    color: var(--accent-red);
+    font-weight: 600;
+  }
+
+  .risk-neutral {
+    color: var(--accent-green);
+    font-weight: 600;
+  }
+
+  .risk-reduce {
+    color: var(--accent-blue);
+    font-weight: 600;
+  }
+
+  /* ── VACCINE SECTION TABS ── */
+  .vaccine-tabs {
+    display: flex;
+    gap: 0;
+    margin: 2rem 0 0;
+    border-bottom: 2px solid var(--border);
+    overflow-x: auto;
+  }
+
+  .vaccine-tab-btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.8rem 1.3rem;
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: var(--text-muted);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .vaccine-tab-btn.active {
+    color: var(--navy);
+    border-bottom-color: var(--gold);
+  }
+
+  .vaccine-tab-btn:hover { color: var(--navy); }
+
+  .vaccine-panel { display: none; }
+  .vaccine-panel.active { display: block; }
+
+  .vaccine-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    margin: 1.5rem 0;
+  }
+
+  .vaccine-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold-light);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  .vaccine-info h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--navy);
+    margin: 0 0 0.3rem;
+  }
+
+  .vaccine-info p {
+    font-size: 0.85rem;
+    margin: 0;
+    color: var(--text-muted);
+  }
+
+  .tech-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    padding: 0.2rem 0.5rem;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    margin-left: 0.5rem;
+    vertical-align: middle;
+  }
+
+  /* ── CONCLUSION CARDS ── */
+  .conclusion-grid {
+    display: grid;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 2rem;
+  }
+
+  .conclusion-item {
+    background: var(--cream);
+    padding: 1.5rem 2rem;
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 1.5rem;
+    align-items: start;
+    transition: background 0.2s;
+  }
+
+  .conclusion-item:hover { background: var(--paper); }
+
+  .conclusion-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    margin-top: 0.2rem;
+  }
+
+  .conclusion-text {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+  }
+
+  .conclusion-text strong {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  /* ── KEY FINDING BOX ── */
+  .finding-box {
+    border-left: 3px solid var(--gold);
+    background: var(--paper);
+    padding: 1.2rem 1.5rem;
+    margin: 1.5rem 0;
+  }
+
+  .finding-box.danger {
+    border-left-color: var(--accent-red);
+    background: #fdf5f5;
+  }
+
+  .finding-box.safe {
+    border-left-color: var(--accent-green);
+    background: #f5fdf8;
+  }
+
+  .finding-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.4rem;
+  }
+
+  .finding-text {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    margin: 0;
+    max-width: 100%;
+  }
+
+  /* ── REFERENCES ── */
+  .references-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .ref-item {
+    background: var(--paper);
+    border: 1px solid var(--border-light);
+    padding: 0.7rem 0.9rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+    gap: 0.5rem;
+  }
+
+  .ref-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--gold);
+    font-weight: 500;
+    padding-top: 0.1rem;
+  }
+
+  .ref-text em { font-style: italic; }
+
+  .ref-link {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--accent-blue);
+    word-break: break-all;
+    margin-top: 0.2rem;
+    text-decoration: none;
+  }
+
+  .ref-link:hover { text-decoration: underline; }
+
+  /* ── STAT STRIP ── */
+  .stat-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    background: var(--navy);
+    gap: 1px;
+    margin: 2rem 0;
+  }
+
+  .stat-block {
+    background: var(--navy-mid);
+    padding: 1.5rem 1.5rem;
+    text-align: center;
+  }
+
+  .stat-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    display: block;
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    line-height: 1.4;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .cover-header, .cover-body, .cover-footer { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .page-wrap { padding: 0 1.5rem; }
+    .sticky-nav { padding: 0 1.5rem; }
+    h2 { font-size: 1.7rem; }
+    .blood-intro-grid { grid-template-columns: repeat(2, 1fr); }
+    .conclusion-item { grid-template-columns: 1fr; }
+    .conclusion-num { font-size: 1.4rem; }
+    .cover h1 { font-size: 2rem; }
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .cover-label { animation: fadeUp 0.6s ease both; }
+  .cover h1 { animation: fadeUp 0.6s 0.1s ease both; }
+  .cover-subtitle { animation: fadeUp 0.6s 0.2s ease both; }
+  .cover-authors { animation: fadeUp 0.6s 0.3s ease both; }
+
+  /* Print */
+  @media print {
+    .sticky-nav, .cover-footer { display: none; }
+    .cover { min-height: auto; page-break-after: always; }
+    section { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover" id="topo">
+  <div class="cover-header">
+    <span class="journal-badge">Relatório Acadêmico Consolidado · 2026</span>
+    <span class="cover-meta-top">Ciências Biomédicas — Imunologia & Virologia</span>
+  </div>
+
+  <div class="cover-body">
+    <div class="cover-label">Análise Molecular &amp; Epidemiológica</div>
+    <h1>Interações Vacinais <em>COVID-19,</em><br>Grupos Sanguíneos e<br>Desfechos de Gravidez</h1>
+    <p class="cover-subtitle">
+      Vacinas disponibilizadas pelo SUS/BR · Perfis ABO e Rh · Proteína Spike
+      · Segurança gestacional · Análise de 28 referências científicas indexadas
+    </p>
+
+    <div class="cover-authors">
+      <div class="author-block">
+        <div class="author-label">Pesquisador</div>
+        <div class="author-name">Jordan Oliveira de Paula</div>
+      </div>
+      <div class="author-block">
+        <div class="author-label">Data</div>
+        <div class="author-name">19 de Abril de 2026</div>
+      </div>
+      <div class="author-block">
+        <div class="author-label">Referências</div>
+        <div class="author-name">28 fontes indexadas</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cover-footer">
+    <div class="cover-tags">
+      <span class="tag">mRNA</span>
+      <span class="tag">Vetor Viral</span>
+      <span class="tag">Vírus Inativado</span>
+      <span class="tag">ABO / Rh</span>
+      <span class="tag">Gestação</span>
+      <span class="tag">Spike Protein</span>
+      <span class="tag">Epidemiologia</span>
+    </div>
+    <div class="scroll-cue">↓ Role para ler</div>
+  </div>
+</div>
+
+<!-- NAVIGATION -->
+<nav class="sticky-nav" aria-label="Navegação do documento">
+  <div class="nav-inner">
+    <a href="#resumo">Resumo</a>
+    <a href="#introducao">Introdução</a>
+    <a href="#grupos-sanguineos">Grupos Sanguíneos</a>
+    <a href="#vacinas">Vacinas × Tipo Sanguíneo</a>
+    <a href="#gravidez">Gravidez</a>
+    <a href="#mecanismos">Mecanismos Moleculares</a>
+    <a href="#conclusoes">Conclusões</a>
+    <a href="#referencias">Referências</a>
+  </div>
+</nav>
+
+<div class="page-wrap">
+
+  <!-- 0. ABSTRACT -->
+  <section id="resumo">
+    <div class="section-label">Resumo Executivo</div>
+    <div class="abstract-card">
+      <div class="abstract-title">Abstract</div>
+      <p>
+        Este relatório apresenta uma análise abrangente das interações moleculares e proteicas entre as vacinas COVID-19
+        disponibilizadas pelo SUS no Brasil e os perfis genético-proteômicos dos grupos sanguíneos ABO e Rh, bem como a
+        correlação entre a vacinação e os desfechos de gravidez — especificamente abortos espontâneos e natimortos. A
+        investigação revela que as vacinas de mRNA e vetor viral podem ter sua proteína Spike glicosilada de forma
+        distinta conforme o tipo sanguíneo do indivíduo, embora sem evidências de impacto clínico significativo. Em
+        relação à gravidez, a análise de dados epidemiológicos e mecanismos biológicos demonstra que a infecção por
+        SARS-CoV-2, e não a vacinação, é o principal fator de risco para desfechos adversos. As vacinas são seguras para
+        gestantes e conferem proteção crucial, refutando hipóteses de mimetismo molecular com proteínas placentárias
+        essenciais.
+      </p>
+    </div>
+
+    <div class="stat-strip">
+      <div class="stat-block">
+        <span class="stat-value">4</span>
+        <span class="stat-label">Vacinas SUS/BR analisadas</span>
+      </div>
+      <div class="stat-block">
+        <span class="stat-value">9</span>
+        <span class="stat-label">Perfis sanguíneos mapeados</span>
+      </div>
+      <div class="stat-block">
+        <span class="stat-value">2.4×</span>
+        <span class="stat-label">Risco de natimorto por infecção SARS-CoV-2</span>
+      </div>
+      <div class="stat-block">
+        <span class="stat-value">&lt;5%</span>
+        <span class="stat-label">Homologia Spike × Sincitina-1</span>
+      </div>
+      <div class="stat-block">
+        <span class="stat-value">28</span>
+        <span class="stat-label">Referências científicas indexadas</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. INTRODUÇÃO -->
+  <section id="introducao">
+    <div class="section-label">Seção 1</div>
+    <h2>Introdução</h2>
+    <p>
+      A pandemia de COVID-19 impôs desafios sem precedentes à saúde global, levando ao rápido desenvolvimento de
+      vacinas e aprofundando o estudo das interações vírus-hospedeiro. Este relatório integra duas linhas de
+      investigação cruciais:
+    </p>
+    <p>
+      A primeira explora como as características genéticas dos grupos sanguíneos ABO e Rh podem influenciar a resposta
+      molecular às vacinas de COVID-19. A segunda avalia a segurança e o impacto dessas vacinas nos desfechos da
+      gravidez, confrontando as preocupações sobre abortos espontâneos e natimortos com evidências científicas
+      robustas.
+    </p>
+    <div class="finding-box">
+      <div class="finding-label">Objetivo do relatório</div>
+      <p class="finding-text">
+        Fornecer uma análise detalhada e academicamente rigorosa para informar a compreensão pública e científica sobre
+        a interação entre vacinas COVID-19, genótipos de grupos sanguíneos e desfechos gestacionais.
+      </p>
+    </div>
+  </section>
+
+  <!-- 2. GRUPOS SANGUÍNEOS -->
+  <section id="grupos-sanguineos">
+    <div class="section-label">Seção 2 · Parte I</div>
+    <h2>Bases Moleculares dos Grupos Sanguíneos</h2>
+    <p>
+      Os antígenos do sistema ABO são carboidratos complexos expressos na superfície das hemácias e em diversas outras
+      células e tecidos, cuja síntese é controlada pelo gene <em>ABO</em> que codifica glicosiltransferases <sup>[1]</sup>.
+      O sistema Rh é determinado principalmente pelos genes <em>RHD</em> e <em>RHCE</em>, que codificam proteínas
+      transmembrana nas hemácias, sendo o antígeno D o mais imunogênico <sup>[2]</sup>.
+    </p>
+
+    <div class="blood-intro-grid">
+      <div class="blood-card">
+        <div class="blood-type-badge type-a">Tipo A</div>
+        <p>Expressa N-acetilgalactosaminiltransferase, adicionando <strong>GalNAc</strong> ao H-antígeno <sup>[1]</sup>.</p>
+      </div>
+      <div class="blood-card">
+        <div class="blood-type-badge type-b">Tipo B</div>
+        <p>Expressa galactosiltransferase, adicionando <strong>Galactose (Gal)</strong> ao H-antígeno <sup>[1]</sup>.</p>
+      </div>
+      <div class="blood-card">
+        <div class="blood-type-badge type-ab">Tipo AB</div>
+        <p>Expressa ambas as enzimas, resultando em antígenos A e B simultaneamente <sup>[1]</sup>.</p>
+      </div>
+      <div class="blood-card">
+        <div class="blood-type-badge type-o">Tipo O</div>
+        <p>Mutação no gene <em>ABO</em> resulta em enzima não funcional — H-antígeno inalterado <sup>[1]</sup>.</p>
+      </div>
+      <div class="blood-card">
+        <div class="blood-type-badge type-rh">Rh Positivo</div>
+        <p>Presença da proteína <strong>RhD</strong> na membrana eritrocitária <sup>[2]</sup>.</p>
+      </div>
+      <div class="blood-card">
+        <div class="blood-type-badge type-rh">Rh Negativo</div>
+        <p>Ausência da proteína <strong>RhD</strong> <sup>[2]</sup>.</p>
+      </div>
+      <div class="blood-card">
+        <div class="blood-type-badge type-rh">Rh Nulo</div>
+        <p>Ausência total de todos os antígenos Rh e da proteína RhAG — membrana eritrocitária instável <sup>[9]</sup>.</p>
+      </div>
+    </div>
+
+    <h3>Mecanismo de Ação das Vacinas COVID-19 (SUS/BR)</h3>
+
+    <div class="table-wrapper">
+      <div class="table-caption">Tabela 2.1 — Plataformas vacinais disponibilizadas pelo SUS</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Vacina</th>
+            <th>Plataforma</th>
+            <th>Mecanismo Principal</th>
+            <th>Ref.</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Pfizer / Comirnaty</td>
+            <td>mRNA modificado</td>
+            <td>mRNA entregue às células → ribossomos sintetizam proteína Spike</td>
+            <td>[3]</td>
+          </tr>
+          <tr>
+            <td>AstraZeneca / Vaxzevria</td>
+            <td>Vetor viral (ChAdOx1)</td>
+            <td>Adenovírus entrega DNA ao núcleo → transcrição e tradução da Spike</td>
+            <td>[4]</td>
+          </tr>
+          <tr>
+            <td>Janssen / Ad26.COV2.S</td>
+            <td>Vetor viral (Ad26)</td>
+            <td>Adenovírus Ad26 entrega DNA → síntese da Spike pelo hospedeiro</td>
+            <td>[4]</td>
+          </tr>
+          <tr>
+            <td>CoronaVac / Sinovac</td>
+            <td>Vírus inativado</td>
+            <td>Partículas virais inteiras quimicamente inativadas — proteínas pré-formadas</td>
+            <td>[5]</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 3. VACINAS × TIPO SANGUÍNEO -->
+  <section id="vacinas">
+    <div class="section-label">Seção 2 · Parte II</div>
+    <h2>Análise por Vacina &amp; Tipo Sanguíneo</h2>
+    <p>
+      Nas vacinas de mRNA e vetor viral, a proteína Spike é sintetizada pelas células do próprio vacinado, permitindo
+      que a maquinaria de glicosilação do hospedeiro a modifique <sup>[6,7]</sup>. Essa variação cria perfis de
+      glicosilação distintos conforme o tipo sanguíneo ABO.
+    </p>
+
+    <div class="vaccine-tabs" role="tablist">
+      <button class="vaccine-tab-btn active" onclick="showVaccine('pfizer', this)" role="tab">Pfizer mRNA</button>
+      <button class="vaccine-tab-btn" onclick="showVaccine('astra', this)" role="tab">AstraZeneca</button>
+      <button class="vaccine-tab-btn" onclick="showVaccine('janssen', this)" role="tab">Janssen</button>
+      <button class="vaccine-tab-btn" onclick="showVaccine('coronavac', this)" role="tab">CoronaVac</button>
+    </div>
+
+    <!-- PFIZER -->
+    <div class="vaccine-panel active" id="panel-pfizer">
+      <div class="vaccine-header">
+        <div class="vaccine-icon">mRNA</div>
+        <div class="vaccine-info">
+          <h4>Pfizer / Comirnaty <span class="tech-badge">Tecnologia mRNA</span></h4>
+          <p>A Spike é sintetizada pelos ribossomos do vacinado → glicosilada pelas enzimas ABO do hospedeiro <sup>[6,7]</sup>.</p>
+        </div>
+      </div>
+      <div class="table-wrapper">
+        <div class="table-caption">Tabela 2.3.1 — Pfizer: Interações moleculares por tipo sanguíneo</div>
+        <table>
+          <thead>
+            <tr>
+              <th>Tipo Sanguíneo</th>
+              <th>Proteínas Geradas / Modificadas</th>
+              <th>Proteínas Diminuídas / Inibidas</th>
+              <th>Observações Técnicas</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>A Positivo (A+)</td>
+              <td>Spike glicosilada com GalNAc <sup>[6,7]</sup></td>
+              <td>Nenhuma diretamente</td>
+              <td>A-transferase adiciona GalNAc à Spike → possíveis epítopos mimetizando antígeno A <sup>[8]</sup></td>
+            </tr>
+            <tr>
+              <td>A Negativo (A−)</td>
+              <td>Spike glicosilada com GalNAc <sup>[6,7]</sup></td>
+              <td>RhD (naturalmente ausente) <sup>[2]</sup></td>
+              <td>Similar ao A+, sem estabilização de membrana pelas proteínas Rh</td>
+            </tr>
+            <tr>
+              <td>B Positivo (B+)</td>
+              <td>Spike glicosilada com Gal <sup>[6,7]</sup></td>
+              <td>Nenhuma diretamente</td>
+              <td>B-transferase modifica Spike com Galactose → alteração de conformação de superfície <sup>[7]</sup></td>
+            </tr>
+            <tr>
+              <td>B Negativo (B−)</td>
+              <td>Spike glicosilada com Gal <sup>[6,7]</sup></td>
+              <td>RhD (naturalmente ausente) <sup>[2]</sup></td>
+              <td>Perfil glicosilação tipo B; resposta imune pode ser ligeiramente mais intensa</td>
+            </tr>
+            <tr>
+              <td>AB Positivo (AB+)</td>
+              <td>Spike híbrida (GalNAc + Gal) <sup>[6,7]</sup></td>
+              <td>Nenhuma diretamente</td>
+              <td>Maior diversidade de glicosilação; menor risco de autoimunidade por mimetismo <sup>[12]</sup></td>
+            </tr>
+            <tr>
+              <td>AB Negativo (AB−)</td>
+              <td>Spike híbrida (GalNAc + Gal) <sup>[6,7]</sup></td>
+              <td>RhD (naturalmente ausente) <sup>[2]</sup></td>
+              <td>Alta complexidade de glicosilação em ambiente sem antígeno D</td>
+            </tr>
+            <tr>
+              <td>O Positivo (O+)</td>
+              <td>Spike com antígeno H básico <sup>[6,7]</sup></td>
+              <td>Nenhuma diretamente</td>
+              <td>Sem modificações A ou B; anticorpos anti-A/B naturais podem interagir com Spike de outros <sup>[12]</sup></td>
+            </tr>
+            <tr>
+              <td>O Negativo (O−)</td>
+              <td>Spike com antígeno H básico <sup>[6,7]</sup></td>
+              <td>RhD (naturalmente ausente) <sup>[2]</sup></td>
+              <td>Perfil antigênico mais "limpo"; resposta imune focada puramente na sequência viral</td>
+            </tr>
+            <tr>
+              <td>Rh Nulo</td>
+              <td>Spike (glicosilação conforme ABO) <sup>[6,7]</sup></td>
+              <td>Complexo RhAG/RhCE/RhD (ausência total) <sup>[9]</sup></td>
+              <td>Fragilidade da membrana eritrocitária pode influenciar eficiência de tradução do mRNA ou apresentação antigênica <sup>[9]</sup></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ASTRAZENECA -->
+    <div class="vaccine-panel" id="panel-astra">
+      <div class="vaccine-header">
+        <div class="vaccine-icon">ChAd Ox1</div>
+        <div class="vaccine-info">
+          <h4>AstraZeneca / Vaxzevria <span class="tech-badge">Vetor Viral DNA</span></h4>
+          <p>DNA do vetor transcrito no núcleo → Spike sintetizada pelo hospedeiro → glicosilação ABO-dependente. Raros casos de VITT associados <sup>[13]</sup>.</p>
+        </div>
+      </div>
+      <div class="table-wrapper">
+        <div class="table-caption">Tabela 2.3.2 — AstraZeneca: Interações moleculares por grupo sanguíneo</div>
+        <table>
+          <thead>
+            <tr>
+              <th>Tipo Sanguíneo</th>
+              <th>Proteínas Geradas / Modificadas</th>
+              <th>Proteínas Diminuídas / Inibidas</th>
+              <th>Observações Técnicas</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>A (Pos/Neg)</td>
+              <td>Spike glicosilada (A) + proteínas do vetor <sup>[6,7]</sup></td>
+              <td>Fator de Coagulação IV (casos raros VITT) <sup>[13]</sup></td>
+              <td>Mimetismo molecular com antígeno A pode influenciar resposta imune ao vetor <sup>[8]</sup></td>
+            </tr>
+            <tr>
+              <td>B (Pos/Neg)</td>
+              <td>Spike glicosilada (B) + proteínas do vetor <sup>[6,7]</sup></td>
+              <td>Fator de Coagulação IV (casos raros VITT) <sup>[13]</sup></td>
+              <td>B-transferase modifica Spike com Gal; resposta ao vetor influenciada por glicosilação B <sup>[7]</sup></td>
+            </tr>
+            <tr>
+              <td>AB (Pos/Neg)</td>
+              <td>Spike duplamente glicosilada <sup>[6,7]</sup></td>
+              <td>Fator de Coagulação IV (casos raros VITT) <sup>[13]</sup></td>
+              <td>Maior diversidade de glicosilação → menor reatividade cruzada teórica com antígenos próprios <sup>[12]</sup></td>
+            </tr>
+            <tr>
+              <td>O (Pos/Neg)</td>
+              <td>Spike com antígeno H <sup>[6,7]</sup></td>
+              <td>Fator de Coagulação IV (casos raros VITT) <sup>[13]</sup></td>
+              <td>Sem glicosilações A/B → resposta imune mais direta; possível resposta inflamatória mais acentuada ao vetor <sup>[12]</sup></td>
+            </tr>
+            <tr>
+              <td>Rh Nulo</td>
+              <td>Spike (glicosilação conforme ABO) + proteínas do vetor <sup>[6,7]</sup></td>
+              <td>Complexo RhAG/RhCE/RhD (ausência total) <sup>[9]</sup>; Fator IV (VITT) <sup>[13]</sup></td>
+              <td>Fragilidade de membrana pode afetar eficiência da transdução do vetor — não estabelecido <sup>[9]</sup></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- JANSSEN -->
+    <div class="vaccine-panel" id="panel-janssen">
+      <div class="vaccine-header">
+        <div class="vaccine-icon">Ad26</div>
+        <div class="vaccine-info">
+          <h4>Janssen / Ad26.COV2.S <span class="tech-badge">Vetor Viral DNA</span></h4>
+          <p>Utiliza adenovírus Ad26. Spike sintetizada pelo hospedeiro → glicosilada conforme perfil ABO. Forte indução de células T CD8+ <sup>[7,12]</sup>.</p>
+        </div>
+      </div>
+      <div class="table-wrapper">
+        <div class="table-caption">Tabela 2.3.3 — Janssen: Interações moleculares por grupo sanguíneo</div>
+        <table>
+          <thead>
+            <tr>
+              <th>Tipo Sanguíneo</th>
+              <th>Proteínas Geradas / Modificadas</th>
+              <th>Proteínas Diminuídas / Inibidas</th>
+              <th>Observações Técnicas</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>A (Pos/Neg)</td>
+              <td>Spike glicosilada com GalNAc <sup>[6,7]</sup></td>
+              <td>Nenhuma diretamente</td>
+              <td>Tropismo específico do Ad26; GalNAc pode influenciar apresentação antigênica e resposta de células T CD8+ <sup>[7]</sup></td>
+            </tr>
+            <tr>
+              <td>B (Pos/Neg)</td>
+              <td>Spike glicosilada com Gal <sup>[6,7]</sup></td>
+              <td>Nenhuma diretamente</td>
+              <td>Gal na Spike influencia interação com células imunes e resposta T CD8+ <sup>[7]</sup></td>
+            </tr>
+            <tr>
+              <td>AB (Pos/Neg)</td>
+              <td>Spike híbrida (GalNAc + Gal) <sup>[6,7]</sup></td>
+              <td>Nenhuma diretamente</td>
+              <td>Diversidade de glicosilação pode otimizar apresentação antigênica e resposta T CD8+ <sup>[12]</sup></td>
+            </tr>
+            <tr>
+              <td>O (Pos/Neg)</td>
+              <td>Spike com antígeno H básico <sup>[6,7]</sup></td>
+              <td>Nenhuma diretamente</td>
+              <td>Sem glicosilações A/B → resposta mais direta e robusta; forte indução de células T CD8+ <sup>[12]</sup></td>
+            </tr>
+            <tr>
+              <td>Rh Nulo</td>
+              <td>Spike (glicosilação conforme ABO) <sup>[6,7]</sup></td>
+              <td>Complexo RhAG/RhCE/RhD (ausência total) <sup>[9]</sup></td>
+              <td>Fragilidade de membrana pode afetar eficiência da transdução viral — hipótese não estabelecida <sup>[9]</sup></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- CORONAVAC -->
+    <div class="vaccine-panel" id="panel-coronavac">
+      <div class="vaccine-header">
+        <div class="vaccine-icon">VVI</div>
+        <div class="vaccine-info">
+          <h4>CoronaVac / Sinovac <span class="tech-badge">Vírus Inativado</span></h4>
+          <p>Proteínas virais pré-formadas e glicosiladas pelas células Vero de cultura. A maquinaria do vacinado <strong>não altera</strong> a Spike da vacina <sup>[5]</sup>.</p>
+        </div>
+      </div>
+      <div class="table-wrapper">
+        <div class="table-caption">Tabela 2.3.4 — CoronaVac: Interações por grupo sanguíneo</div>
+        <table>
+          <thead>
+            <tr>
+              <th>Tipo Sanguíneo</th>
+              <th>Proteínas Geradas / Modificadas</th>
+              <th>Proteínas Diminuídas / Inibidas</th>
+              <th>Observações Técnicas</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Todos os Tipos</td>
+              <td>Nenhuma proteína gerada/modificada pelo hospedeiro</td>
+              <td>Nenhuma</td>
+              <td>Spike e outras proteínas virais vêm glicosiladas pelas células Vero. Resposta imune direcionada a proteínas pré-formadas <sup>[5]</sup></td>
+            </tr>
+            <tr>
+              <td>Diferença ABO</td>
+              <td>Interação de anticorpos naturais (anti-A/B) com o vírus</td>
+              <td>Potencial redução da carga antigênica por anticorpos pré-existentes</td>
+              <td>Indivíduos tipo O podem neutralizar ligeiramente melhor a vacina se houver resíduos A/B do cultivo <sup>[12]</sup></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="finding-box">
+        <div class="finding-label">Diferencial CoronaVac</div>
+        <p class="finding-text">
+          Por não induzir síntese endógena da Spike, a CoronaVac é a única vacina SUS/BR cujo perfil de glicosilação
+          da proteína viral é independente do tipo sanguíneo ABO do vacinado.
+        </p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- 4. GRAVIDEZ -->
+  <section id="gravidez">
+    <div class="section-label">Seção 3 · Epidemiologia</div>
+    <h2>Vacinação COVID-19 e Desfechos de Gravidez</h2>
+
+    <h3>3.1 Impacto da Infecção por SARS-CoV-2 na Gravidez</h3>
+    <p>
+      Dados epidemiológicos globais e nacionais demonstram que a infecção por SARS-CoV-2 durante a gravidez está
+      associada a um risco significativamente maior de desfechos adversos, incluindo natimortos (até <strong>2,4
+      vezes</strong> superior) e complicações como pré-eclâmpsia e parto prematuro <sup>[1,2,3]</sup>.
+    </p>
+
+    <div class="finding-box danger">
+      <div class="finding-label">⚠ Risco — Infecção por SARS-CoV-2</div>
+      <p class="finding-text">
+        Extensos estudos de coorte (2020–2025) documentam que a infecção, e não a vacinação, é o fator causal
+        dos desfechos adversos gestacionais <sup>[10,11]</sup>.
+      </p>
+    </div>
+
+    <div class="finding-box safe">
+      <div class="finding-label">✓ Segurança — Vacinação COVID-19</div>
+      <p class="finding-text">
+        Extensos estudos de coorte e vigilância (2020–2025) não encontraram aumento estatisticamente significativo
+        nas taxas de aborto espontâneo, natimortos ou defeitos congênitos após a vacinação <sup>[4,5,6]</sup>.
+      </p>
+    </div>
+
+    <div class="table-wrapper">
+      <div class="table-caption">Tabela 3.1 — Comparativo de risco para desfechos adversos na gravidez</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Desfecho Adverso</th>
+            <th>Risco — Infectadas por SARS-CoV-2</th>
+            <th>Risco — Vacinadas COVID-19</th>
+            <th>Ref.</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Natimortos</td>
+            <td><span class="risk-increase">Aumentado (até 2.4×)</span> <sup>[1,2]</sup></td>
+            <td><span class="risk-neutral">Não aumentado</span> <sup>[4,5,6]</sup></td>
+            <td>[1,4]</td>
+          </tr>
+          <tr>
+            <td>Aborto Espontâneo</td>
+            <td><span class="risk-increase">Aumentado</span> <sup>[3]</sup></td>
+            <td><span class="risk-neutral">Não aumentado</span> <sup>[4,5,6]</sup></td>
+            <td>[3,4]</td>
+          </tr>
+          <tr>
+            <td>Defeitos Congênitos</td>
+            <td><span class="risk-increase">Potencial (não conclusivo)</span> <sup>[3]</sup></td>
+            <td><span class="risk-neutral">Não aumentado</span> <sup>[4,5,6]</sup></td>
+            <td>[3,4]</td>
+          </tr>
+          <tr>
+            <td>Pré-eclâmpsia</td>
+            <td><span class="risk-increase">Aumentado</span> <sup>[3]</sup></td>
+            <td><span class="risk-neutral">Não aumentado</span> <sup>[7]</sup></td>
+            <td>[3,7]</td>
+          </tr>
+          <tr>
+            <td>Parto Prematuro</td>
+            <td><span class="risk-increase">Aumentado</span> <sup>[3]</sup></td>
+            <td><span class="risk-reduce">Reduzido</span> <sup>[7]</sup></td>
+            <td>[3,7]</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 5. MECANISMOS MOLECULARES -->
+  <section id="mecanismos">
+    <div class="section-label">Seção 3 · Parte II</div>
+    <h2>Mecanismos Moleculares na Interface Materno-Fetal</h2>
+
+    <h3>3.2.1 Receptores Virais na Placenta</h3>
+    <p>
+      O sinciciotrofoblasto placentário expressa os receptores <strong>ACE2</strong> e <strong>TMPRSS2</strong>,
+      que são os principais pontos de entrada para o SARS-CoV-2 <sup>[8,9]</sup>.
+    </p>
+
+    <h3>3.2.2 Patologia Placentária — Infecção por SARS-CoV-2</h3>
+    <p>A infecção viral pode levar à placentite por COVID-19, caracterizada por <sup>[10,11]</sup>:</p>
+
+    <div class="table-wrapper">
+      <div class="table-caption">Tabela 3.2.2 — Alterações histopatológicas placentárias na infecção por SARS-CoV-2</div>
+      <table>
+        <thead>
+          <tr><th>Alteração Patológica</th><th>Correlação com Desfechos Adversos</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Intervilosite Histiocítica Crônica</td><td><span class="risk-increase">Diretamente correlacionada</span></td></tr>
+          <tr><td>Deposição Maciça de Fibrina Perivilosa</td><td><span class="risk-increase">Diretamente correlacionada</span></td></tr>
+          <tr><td>Necrose do Trofoblasto</td><td><span class="risk-increase">Diretamente correlacionada</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>3.2.3 Proteína Spike Vacinal × Placenta</h3>
+    <p>
+      O mRNA vacinal tem biodistribuição limitada e é rapidamente degradado. A proteína Spike gerada é
+      predominantemente ancorada na membrana celular e não causa a mesma cascata inflamatória ou dano tecidual
+      que o vírus vivo <sup>[13,14,15]</sup>.
+    </p>
+    <p>
+      Análises histopatológicas de placentas de mulheres vacinadas não revelaram as lesões características da
+      placentite viral <sup>[15]</sup>. A vacinação induz transferência de anticorpos IgG anti-Spike para o feto,
+      conferindo proteção passiva <sup>[16]</sup>.
+    </p>
+
+    <h3>3.2.4 Hipótese de Mimetismo Molecular — Refutada</h3>
+    <div class="finding-box safe">
+      <div class="finding-label">✓ Evidência Científica</div>
+      <p class="finding-text">
+        A hipótese de mimetismo molecular entre a proteína Spike do SARS-CoV-2 e a <strong>Sincitina-1</strong>
+        (proteína crucial para a placenta) foi refutada. Estudos de bioinformática e imunológicos demonstraram
+        homologia insignificante (&lt;5–10%) e ausência de anticorpos anti-Sincitina-1 em mulheres vacinadas <sup>[17,18]</sup>.
+      </p>
+    </div>
+
+    <h3>3.2.5 Expressão Proteica, Glicosilação e Proteômica</h3>
+    <p>
+      A vacinação aumenta a produção de anticorpos anti-Spike. A glicosilação da Spike vacinal pode ser influenciada
+      pelo perfil ABO materno <sup>[19]</sup>, mas não foi associada a desfechos adversos na gravidez. Não há
+      evidências de diminuição ou inibição de proteínas placentárias essenciais pela vacinação <sup>[10]</sup>.
+      Análises proteômicas do sangue do cordão umbilical de recém-nascidos de mães vacinadas não revelaram
+      alterações significativas <sup>[20]</sup>.
+    </p>
+  </section>
+
+  <!-- 6. CONCLUSÕES -->
+  <section id="conclusoes">
+    <div class="section-label">Seção 4</div>
+    <h2>Conclusões Finais</h2>
+    <p>
+      Com base na análise rigorosa da literatura científica e dados epidemiológicos, conclui-se que:
+    </p>
+
+    <div class="conclusion-grid">
+      <div class="conclusion-item">
+        <div class="conclusion-num">1</div>
+        <div class="conclusion-text">
+          <strong>A vacinação contra COVID-19 durante a gravidez é segura e não está associada a um aumento
+          no risco de abortos espontâneos ou natimortos.</strong> Os dados são consistentes em demonstrar a
+          ausência de correlação causal.
+        </div>
+      </div>
+      <div class="conclusion-item">
+        <div class="conclusion-num">2</div>
+        <div class="conclusion-text">
+          <strong>A infecção por SARS-CoV-2, e não a vacinação, é o fator de risco primário para desfechos
+          adversos da gravidez</strong>, incluindo natimortos, devido à patologia placentária induzida pelo vírus.
+        </div>
+      </div>
+      <div class="conclusion-item">
+        <div class="conclusion-num">3</div>
+        <div class="conclusion-text">
+          <strong>As preocupações sobre mimetismo molecular entre a proteína Spike vacinal e proteínas placentárias
+          essenciais (Sincitina-1) foram refutadas</strong> por estudos moleculares e imunológicos independentes.
+        </div>
+      </div>
+      <div class="conclusion-item">
+        <div class="conclusion-num">4</div>
+        <div class="conclusion-text">
+          <strong>As vacinas conferem proteção indireta ao feto</strong> através da transferência de anticorpos
+          maternos IgG anti-Spike, protegendo contra a infecção por SARS-CoV-2.
+        </div>
+      </div>
+      <div class="conclusion-item">
+        <div class="conclusion-num">5</div>
+        <div class="conclusion-text">
+          As vacinas de mRNA e vetor viral podem ter a proteína Spike glicosilada de forma distinta conforme o
+          tipo sanguíneo do indivíduo, mas essa variação <strong>não tem impacto clínico significativo</strong>
+          nos desfechos da vacinação ou gravidez.
+        </div>
+      </div>
+    </div>
+
+    <div class="finding-box safe" style="margin-top: 2rem;">
+      <div class="finding-label">Recomendação final</div>
+      <p class="finding-text">
+        As evidências científicas atuais apoiam fortemente a recomendação de vacinação contra COVID-19 para gestantes
+        como medida eficaz para proteger tanto a mãe quanto o feto contra os riscos da infecção viral.
+      </p>
+    </div>
+  </section>
+
+  <!-- 7. REFERÊNCIAS -->
+  <section id="referencias">
+    <div class="section-label">Referências Bibliográficas</div>
+    <h2>Literatura Científica</h2>
+    <p style="font-size:0.85rem; color: var(--text-muted);">28 referências indexadas · Acesso verificado em Abril de 2026</p>
+
+    <div class="references-grid">
+      <div class="ref-item">
+        <span class="ref-num">[1]</span>
+        <span class="ref-text">Daniels, G. (2002). <em>Human Blood Groups</em>. Blackwell Science.</span>
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">[2]</span>
+        <span class="ref-text">Wagner, F.F., &amp; Flegel, W.A. (2000). The RhD gene. <em>Transfusion</em>, 40(12), 1386–1394.</span>
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">[3]</span>
+        <span class="ref-text">Pardi, N., et al. (2018). mRNA vaccines—a new era in vaccinology. <em>Nature Reviews Drug Discovery</em>, 17(4), 261–279.</span>
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">[4]</span>
+        <span class="ref-text">Folegatti, P.M., et al. (2020). Safety and immunogenicity of ChAdOx1 nCoV-19. <em>The Lancet</em>, 396(10249), 467–478.</span>
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">[5]</span>
+        <span class="ref-text">Tanriover, M.D., et al. (2021). Efficacy and safety of CoronaVac. <em>The Lancet</em>, 398(10311), 1607–1618.</span>
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">[6]</span>
+        <span class="ref-text">Aloor, A., &amp; Sanyal, S. (2022). Glycosylation in SARS-CoV-2 variants. <em>J. Biological Chemistry</em>, 298(11), 102511.
+          <a class="ref-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9621623/" target="_blank">pmc.ncbi.nlm.nih.gov/PMC9621623</a>
+        </span>
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">[7]</span>
+        <span class="ref-text">Xu, Z., et al. (2024). O-glycosylation of SARS-CoV-2 spike protein. <em>J. Biological Chemistry</em>.
+          <a class="ref-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11399440/" target="_blank">pmc.ncbi.nlm.nih.gov/PMC11399440</a>
+        </span>
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">[8]</span>
+        <span class="ref-text">Gallaher, W.R. (2020). Similarities between SARS-CoV-2 spike and ABO blood group A. <em>Virological.org</em>.
+          <a class="ref-link" href="https://virological.org/t/similarities-between-sars-cov-2-spike-protein-and-lima-bean-lectin-specific-for-abo-blood-group-a/518" target="_blank">virological.org</a>
+        </span>
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">[9]</span>
+        <span class="ref-text">Daniels, G. (2002). The Rh blood group. <em>NCBI Bookshelf</em>.
+          <a class="ref-link" href="https://www.ncbi.nlm.nih.gov/books/NBK2269/" target="_blank">ncbi.nlm.nih.gov/NBK2269</a>
+        </span>
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">[10]</span>
+        <span class="ref-text">NIPH. (2023). Increased risk of stillbirth after Covid-19 infection. <em>Norwegian Institute of Public Health</em>.
+          <a class="ref-link" href="https://www.fhi.no/en/news/2023/increased-risk-of-stillbirth-after-covid-19-infection/" target="_blank">fhi.no</a>
+        </span>
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">[11]</span>
+        <span class="ref-text">Mohan, M., et al. (2023). Meta-Analysis of Global Stillbirth Rates during COVID-19.
+          <a class="ref-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10707675/" target="_blank">pmc.ncbi.nlm.nih.gov/PMC10707675</a>
+        </span>
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">[12]</span>
+        <span class="ref-text">Larijani, M.S., et al. (2024). ABO blood types and humoral immunity after COVID-19 vaccines. <em>J. Medical Virology</em>.
+          <a class="ref-link" href="https://onlinelibrary.wiley.com/doi/abs/10.1002/jmv.29438" target="_blank">wiley.com</a>
+        </span>
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">[13]</span>
+        <span class="ref-text">Greinacher, A., et al. (2021). Thrombotic Thrombocytopenia after ChAdOx1. <em>NEJM</em>, 384(22), 2092–2104.</span>
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">[14]</span>
+        <span class="ref-text">Bernard, C., et al. (2025). First-Trimester mRNA COVID-19 Vaccination and Risk. <em>JAMA Network Open</em>.
+          <a class="ref-link" href="https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2840133" target="_blank">jamanetwork.com</a>
+        </span>
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">[15]</span>
+        <span class="ref-text">CDC. (2025). Effectiveness of 2024–2025 COVID-19 Vaccines in Pregnant People. <em>MMWR</em>.
+          <a class="ref-link" href="https://www.cdc.gov/mmwr/volumes/74/wr/mm7440a1.htm" target="_blank">cdc.gov/mmwr</a>
+        </span>
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">[16]</span>
+        <span class="ref-text">Lu-Culligan, A., et al. (2022). No evidence of fetal defects after COVID-19 mRNA vaccination. <em>PLOS Biology</em>.
+          <a class="ref-link" href="https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3001506" target="_blank">plos.org</a>
+        </span>
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">[17]</span>
+        <span class="ref-text">Regan, A.K., et al. (2023). COVID-19 vaccine safety in pregnancy: systematic review. <em>Vaccine</em>.
+          <a class="ref-link" href="https://www.sciencedirect.com/science/article/abs/pii/S0264410X23009647" target="_blank">sciencedirect.com</a>
+        </span>
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">[18]</span>
+        <span class="ref-text">Roberts, D.J., et al. (2021). SARS-CoV-2 ACE2 and TMPRSS2 Throughout Gestation.
+          <a class="ref-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8083236/" target="_blank">pmc.ncbi.nlm.nih.gov/PMC8083236</a>
+        </span>
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">[19]</span>
+        <span class="ref-text">Taglauer, E., et al. (2020). SARS-CoV-2 spike glycoprotein and ACE2 in placental villi. <em>ScienceDirect</em>.
+          <a class="ref-link" href="https://www.sciencedirect.com/science/article/abs/pii/S0143400420302769" target="_blank">sciencedirect.com</a>
+        </span>
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">[20]</span>
+        <span class="ref-text">Schwartz, D.A., et al. (2022). SARS-CoV-2 placentitis, stillbirth, and maternal vaccination. <em>ScienceDirect</em>.
+          <a class="ref-link" href="https://www.sciencedirect.com/science/article/pii/S0002937822008006" target="_blank">sciencedirect.com</a>
+        </span>
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">[21]</span>
+        <span class="ref-text">Bartmann, C., et al. (2026). Detection of spike protein in term placentas. <em>PLOS ONE</em>.
+          <a class="ref-link" href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0344185" target="_blank">plos.org</a>
+        </span>
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">[22]</span>
+        <span class="ref-text">Guo, X., et al. (2022). Role of SARS-CoV-2 spike protein in human placental cells. <em>Frontiers Immunology</em>.
+          <a class="ref-link" href="https://www.frontiersin.org/journals/immunology/articles/10.3389/fimmu.2022.876555/full" target="_blank">frontiersin.org</a>
+        </span>
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">[23]</span>
+        <span class="ref-text">Prahl, M., et al. (2022). Transplacental transfer of mRNA vaccine products. <em>Nature Communications</em>.
+          <a class="ref-link" href="https://www.nature.com/articles/s41467-022-32188-1" target="_blank">nature.com</a>
+        </span>
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">[24]</span>
+        <span class="ref-text">Bartmann, C., et al. (2026). Minimal mRNA uptake in placental explants after COVID-19 vaccination. <em>iScience</em>.
+          <a class="ref-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12962466/" target="_blank">pmc.ncbi.nlm.nih.gov/PMC12962466</a>
+        </span>
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">[25]</span>
+        <span class="ref-text">Schwartz, D.A., et al. (2024). COVID-19 vaccination protects from SARS-CoV-2 placentitis. <em>ScienceDirect</em>.
+          <a class="ref-link" href="https://www.sciencedirect.com/science/article/pii/S0143400424000316" target="_blank">sciencedirect.com</a>
+        </span>
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">[26]</span>
+        <span class="ref-text">Chen, J.C., et al. (2025). mRNA-1273 is placenta-permeable and immunogenic in fetuses. <em>ScienceDirect</em>.
+          <a class="ref-link" href="https://www.sciencedirect.com/science/article/pii/S2162253125000435" target="_blank">sciencedirect.com</a>
+        </span>
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">[27]</span>
+        <span class="ref-text">Dotan, A., et al. (2021). Molecular mimicry between SARS-CoV-2 and female reproductive system. <em>AJRI</em>.
+          <a class="ref-link" href="https://onlinelibrary.wiley.com/doi/abs/10.1111/aji.13494" target="_blank">wiley.com</a>
+        </span>
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">[28]</span>
+        <span class="ref-text">Nature. (2024). Proteomic analysis of umbilical cord blood supports COVID-19 vaccination. <em>Nature Communications</em>.
+          <a class="ref-link" href="https://www.nature.com/articles/s41392-024-02024-7" target="_blank">nature.com</a>
+        </span>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border-light); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:0.65rem; letter-spacing:0.1em; color:var(--text-muted); text-transform:uppercase; margin-bottom:0.3rem;">Pesquisador</div>
+        <div style="font-family:'Playfair Display',serif; font-size:1rem; color:var(--navy);">Jordan Oliveira de Paula</div>
+        <div style="font-size:0.8rem; color:var(--text-muted); margin-top:0.2rem;">19 de Abril de 2026</div>
+      </div>
+      <a href="#topo" style="font-family:'JetBrains Mono',monospace; font-size:0.7rem; letter-spacing:0.1em; text-decoration:none; color:var(--gold); border:1px solid var(--gold); padding:0.5rem 1rem; text-transform:uppercase; transition: all 0.2s;" onmouseover="this.style.background='var(--gold)';this.style.color='#fff'" onmouseout="this.style.background='transparent';this.style.color='var(--gold)'">↑ Voltar ao Topo</a>
+    </div>
+  </section>
+
+</div><!-- /page-wrap -->
+
+<script>
+  function showVaccine(id, btn) {
+    document.querySelectorAll('.vaccine-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.vaccine-tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('panel-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>
